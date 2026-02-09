@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <title>DOM Practice</title>
+    </head>
+    <body>
+        <h1 id="title">DOM Practice</h1>
+        <p id="info">This is a paragraph.</p>
+        <p id="info">This is another paragraph.</p>
+        <p id="info">This is yet another paragraph.</p>
+
+        <div id="container">
+            <button class="action-btn">Click Me</button>
+            <button class="action-btn">Click Me too</button>
+            <button id="special-button">Special Button</button>
+        </div>
+
+        <script defer>
+            // Get the title element
+            const title = document.getElementById("title");
+            // error check incase element does not exist
+            if (!title) {
+                console.error("Title element not found");
+            } else {
+                console.log("Title:", title);
+            }
+
+            // Query Selector
+            const infoParagraphs = document.querySelectorAll("#info");
+            // error check incase element does not exist
+            if (!infoParagraphs) {
+                console.error("Info paragraphs not found");
+            } else {
+                console.log("Info Paragraphs:", infoParagraphs);
+            }
+
+            // Query Selector All
+            const actionButtons = document.querySelectorAll(".action-btn");
+            // error check incase elements found are less than 0
+            if (!actionButtons || actionButtons.length === 0) {
+                console.error("Action buttons not found");
+            } else {
+                console.log("Action Buttons:", actionButtons);
+            }
+
+            // Console log to display selected elements
+            console.log(title);
+            console.log(infoParagraphs);
+            console.log(actionButtons);
+            // COnsole Error to log error messages when elements not found
+            console.error("Error message");
+        </script>
+    </body>
+</html>

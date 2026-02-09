@@ -1,0 +1,82 @@
+<!doctype html>
+<html>
+    <head>
+        <title>Color Changer</title>
+        <style>
+            .box {
+                width: 200px;
+                height: 200px;
+                background-color: lightgray;
+                margin: 10px;
+                padding: 20px;
+                display: flex;
+            }
+        </style>
+    </head>
+    <body>
+        <h1 id="main-heading">Color Changer Lab</h1>
+        <div class="box" id="box1">Box 1</div>
+        <div class="box" id="box2">Box 2</div>
+        <div class="box" id="box3">Box 3</div>
+
+        <button id="btn-red">Make Red</button>
+        <button id="btn-blue">Make Blue</button>
+        <button id="btn-green">Make Green</button>
+
+        <button id="btn-reset">Reset All</button>
+
+        <script defer>
+            // selecting all three boxes using querySelectorAll
+            const boxes = document.querySelectorAll(".box");
+            // error handling if no boxes are found
+            if (!boxes) {
+                console.error("No boxes found");
+            }
+
+            // Select all four buttons using getElementByID
+
+            const btnRed = document.getElementById("btn-red");
+            // error incase no btn-red element
+            if (!btnRed) {
+                console.error("No btn-red element found");
+            }
+            const btnBlue = document.getElementById("btn-blue");
+            // error incase no btn-blue element
+            if (!btnBlue) {
+                console.error("No btn-blue element found");
+            }
+            const btnGreen = document.getElementById("btn-green");
+            // error incase no btn-green element
+            if (!btnGreen) {
+                console.error("No btn-green element found");
+            }
+            const btnReset = document.getElementById("btn-reset");
+            // error incase no btn-reset element
+            if (!btnReset) {
+                console.error("No btn-reset element found");
+            }
+
+            // Button Clicks to change all boxes to specified colors on button labels
+            btnRed.addEventListener("click", () => {
+                boxes.forEach((box) => {
+                    box.style.backgroundColor = "red";
+                });
+            });
+            btnBlue.addEventListener("click", () => {
+                boxes.forEach((box) => {
+                    box.style.backgroundColor = "blue";
+                });
+            });
+            btnGreen.addEventListener("click", () => {
+                boxes.forEach((box) => {
+                    box.style.backgroundColor = "green";
+                });
+            });
+            btnReset.addEventListener("click", () => {
+                boxes.forEach((box) => {
+                    box.style.backgroundColor = "lightgray";
+                });
+            });
+        </script>
+    </body>
+</html>
