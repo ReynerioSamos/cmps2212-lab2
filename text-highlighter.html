@@ -1,0 +1,77 @@
+<!doctype html>
+<html>
+    <head>
+        <title id="page-title">Text Highlighter</title>
+
+        <!-- Styling for highlight -->
+        <style>
+            .highlight {
+                background-color: yellow;
+                padding: 10px;
+                border-left: 4px solid orange;
+            }
+        </style>
+    </head>
+    <body>
+        <p class="paragraph">Paragraph Uno</p>
+        <p class="paragraph">Paragraph Dos</p>
+        <p class="paragraph">Paragraph Tres</p>
+        <p class="paragraph">Paragraph Cuatro</p>
+
+        <button id="highlight-btn">Highlight All</button>
+        <button id="clear-btn">Clear Highlights</button>
+        <button id="toggle-btn">Toggle First Paragraph</button>
+
+        <script>
+            // Select all paragraphs using QuerySelectorAll('.paragraph')
+            const paragraphs = document.querySelectorAll(".paragraph");
+            // Error checking for empty
+            if (!paragraphs.length) {
+                console.error("No paragraphs found");
+            }
+
+            // Select the first paragraph using querySelector('.paragraph')
+            const firstParagraph = document.querySelector(".paragraph");
+            // Error checking for null
+            if (!firstParagraph) {
+                console.error("First paragraph not found");
+            }
+
+            //Select all three buttons using getElementById() with event listeners
+            // Highlight all button - uses classList.add()
+            const highlightBtn = document.getElementById("highlight-btn");
+            // error if button not found
+            if (!highlightBtn) {
+                console.error("Highlight button not found");
+            }
+            highlightBtn.addEventListener("click", () => {
+                // Add highlight class to all paragraphs
+                paragraphs.forEach((p) => {
+                    p.classList.add("highlight");
+                });
+            });
+
+            // Clear Highlights button - uses classList.remove()
+            const clearBtn = document.getElementById("clear-btn");
+            // error if button not found
+            if (!clearBtn) {
+                console.error("Clear button not found");
+            }
+            clearBtn.addEventListener("click", () => {
+                paragraphs.forEach((paragraph) =>
+                    paragraph.classList.remove("highlight"),
+                );
+            });
+
+            // Toggle First Paragraph button - uses classList.toggle()
+            const toggleBtn = document.getElementById("toggle-btn");
+            // error if button not found
+            if (!toggleBtn) {
+                console.error("Toggle button not found");
+            }
+            toggleBtn.addEventListener("click", () => {
+                firstParagraph.classList.toggle("highlight");
+            });
+        </script>
+    </body>
+</html>

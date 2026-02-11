@@ -6,9 +6,9 @@
     </head>
     <body>
         <h1 id="title">DOM Practice</h1>
-        <p id="info">This is a paragraph.</p>
-        <p id="info">This is another paragraph.</p>
-        <p id="info">This is yet another paragraph.</p>
+        <p class="info">This is a paragraph.</p>
+        <p class="info">This is another paragraph.</p>
+        <p class="info">This is yet another paragraph.</p>
 
         <div id="container">
             <button class="action-btn">Click Me</button>
@@ -27,12 +27,12 @@
             }
 
             // Query Selector
-            const infoParagraphs = document.querySelectorAll("#info");
+            const firstParagraph = document.querySelector(".info");
             // error check incase element does not exist
-            if (!infoParagraphs) {
-                console.error("Info paragraphs not found");
+            if (!firstParagraph) {
+                console.error("First Paragraph not found");
             } else {
-                console.log("Info Paragraphs:", infoParagraphs);
+                console.log("First Paragraph", firstParagraph);
             }
 
             // Query Selector All
@@ -43,13 +43,6 @@
             } else {
                 console.log("Action Buttons:", actionButtons);
             }
-
-            // Console log to display selected elements
-            console.log(title);
-            console.log(infoParagraphs);
-            console.log(actionButtons);
-            // COnsole Error to log error messages when elements not found
-            console.error("Error message");
         </script>
     </body>
 </html>
